@@ -81,10 +81,13 @@
       background: linear-gradient(135deg, #0284c7, #38bdf8);
       color: #06101d;
       font-weight: 800;
-      font-size: 24px;
-      display: grid;
-      place-items: center;
+      font-size: 28px;
+      display: none;
+      align-items: center;
+      justify-content: center;
     }
+    .avatar-wrap.no-img .avatar-img { display: none; }
+    .avatar-wrap.no-img .avatar-fallback { display: flex; }
     h1 { font-size: 26px; letter-spacing: -0.02em; }
     .tagline { color: var(--accent); font-weight: 600; font-size: 14.5px; margin-top: 4px; }
     .bio {
@@ -131,7 +134,7 @@
     .quick-row {
       display: flex;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 14px;
       flex-wrap: wrap;
     }
     .btn-ghost {
@@ -303,6 +306,24 @@
 
     let currentLang = "vi";
 
+    function handleAvatarError() {
+      document.getElementById("avatar-wrap").classList.add("no-img");
+    }
+
+    function initAvatar() {
+      const wrap = document.getElementById("avatar-wrap");
+      const img = document.getElementById("avatar-img");
+      const fallback = document.getElementById("avatar-fallback");
+      fallback.textContent = CONFIG.avatarInitials || "PD";
+
+      if (!CONFIG.avatarSrc) {
+        wrap.classList.add("no-img");
+        return;
+      }
+      wrap.classList.remove("no-img");
+      img.src = CONFIG.avatarSrc;
+    }
+
     function renderList(containerId, items) {
       const el = document.getElementById(containerId);
       el.innerHTML = "";
@@ -357,6 +378,7 @@
     }
 
     (function init() {
+      initAvatar();
       let saved = "vi";
       try { saved = localStorage.getItem("hub_lang") || "vi"; } catch (e) {}
       setLang(saved);
