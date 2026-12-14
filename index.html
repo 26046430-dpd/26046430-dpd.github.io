@@ -54,11 +54,30 @@
       text-align: center;
       margin-bottom: 28px;
     }
-    .avatar {
-      width: 72px;
-      height: 72px;
+    .avatar-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
       margin: 0 auto 14px;
       border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.25);
+    }
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background: var(--card);
+    }
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+
       background: linear-gradient(135deg, #0284c7, #38bdf8);
       color: #06101d;
       font-weight: 800;
@@ -149,7 +168,19 @@
     </div>
 
     <div class="profile">
-      <div class="avatar" id="avatar">SE</div>
+      <div id="avatar-wrap" class="avatar-wrap">
+        <img
+          id="avatar-img"
+          class="avatar-img"
+          src="./avatar.jpg"
+          alt="Avatar"
+          onerror="handleAvatarError()"
+        />
+        <div id="avatar-fallback" class="avatar-fallback">PD</div>
+      </div>
+
+      <h1 id="name">Đặng Phương Đông</h1>
+
       <h1 id="name">Tên Của Bạn</h1>
       <div class="tagline" id="tagline">System &amp; Infrastructure Engineer</div>
       <p class="bio" id="bio">
@@ -173,6 +204,9 @@
   <script>
     const CONFIG = {
       email: "dongdp.work@gmail.com",
+      avatarSrc: "./avatar.jpg", // Đặt file avatar.jpg cùng thư mục với index.html (hoặc đổi thành link ảnh / assets/avatar.jpg)
+      avatarInitials: "PD",
+
       vi: {
         pageTitle: "ĐẶNG PHƯƠNG ĐÔNG — System & Infrastructure",
         name: "ĐẶNG PHƯƠNG ĐÔNG",
