@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Họ và Tên — System & Infrastructure Engineer</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .role { font-size: 16px; color: var(--accent); font-weight: 600; margin-top: 4px; }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .contact a { color: var(--muted); text-decoration: none; }
+    .contact a:hover { color: var(--accent); text-decoration: underline; }
+    .btn-print {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-print:hover { opacity: 0.92; }
+    section { margin-bottom: 28px; }
+    h2 {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .item { margin-bottom: 18px; }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .item-sub { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+    ul { padding-left: 20px; color: #334155; font-size: 15px; }
+    li { margin-bottom: 6px; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .skill-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+    .skill-box strong { display: block; margin-bottom: 4px; color: var(--text); }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { border: none; box-shadow: none; padding: 0; }
+      .btn-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>HỌ VÀ TÊN CỦA BẠN</h1>
+        <div class="role">System & Infrastructure Engineer</div>
+        <div class="contact">
+          <span>📍 Hà Nội, Việt Nam</span>
+          <span>✉️ <a href="mailto:email@example.com">email@example.com</a></span>
+          <span>🔗 <a href="https://github.com/username" target="_blank">github.com/username</a></span>
+          <span>💼 <a href="https://linkedin.com/in/username" target="_blank">linkedin.com/in/username</a></span>
+        </div>
+      </div>
+      <button class="btn-print" onclick="window.print()">In / Lưu PDF</button>
+    </header>
+
+    <section>
+      <h2>Tóm tắt chuyên môn</h2>
+      <p style="font-size: 15px; color: #334155;">
+        Kỹ sư hệ thống với hơn 4 năm kinh nghiệm vận hành, tối ưu và xử lý sự cố hạ tầng CNTT doanh nghiệp
+        (Server vật lý, Ảo hóa VMware, SAN Storage, Linux/Windows Server và Tự động hóa hạ tầng).
+      </p>
+    </section>
+
+    <section>
+      <h2>Kỹ năng kỹ thuật</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <strong>Virtualization & Storage</strong>
+          VMware ESXi / vCenter, Horizon VDI, IBM FlashSystem / Storwize SAN, DRAID, Oracle ASM
+        </div>
+        <div class="skill-box">
+          <strong>OS & Core Services</strong>
+          Linux (RHEL/Ubuntu), Windows Server, Active Directory, DNS, DHCP, GPO, HAProxy
+        </div>
+        <div class="skill-box">
+          <strong>Cloud, Container & IaC</strong>
+          Docker, Kubernetes, Terraform (OCI), Zabbix, ELK Stack, Wazuh
+        </div>
+        <div class="skill-box">
+          <strong>Ngôn ngữ & Chứng chỉ</strong>
+          Tiếng Anh kỹ thuật, Tiếng Trung giao tiếp cơ bản
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Kinh nghiệm làm việc</h2>
+      <div class="item">
+        <div class="item-header">
+          <span>System Engineer — Tên Công Ty</span>
+          <span style="color: var(--muted); font-weight: 500; font-size: 14px;">2022 – Hiện tại</span>
+        </div>
+        <div class="item-sub">Vận hành hạ tầng hệ thống lõi & lưu trữ doanh nghiệp</div>
+        <ul>
+          <li>Quản trị và giám sát hệ thống máy chủ vật lý, cụm ảo hóa VMware ESXi/vCenter và VDI.</li>
+          <li>Vận hành hệ thống lưu trữ SAN (IBM Storwize / FlashSystem), cấu hình LUN, Zoning và kiểm thử DR/Failover.</li>
+          <li>Triển khai giám sát tập trung (Zabbix, ELK), sao lưu dữ liệu định kỳ và viết script tự động hóa vận hành.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Học vấn</h2>
+      <div class="item">
+        <div class="item-header">
+          <span>Tên Trường Đại Học</span>
+          <span style="color: var(--muted); font-weight: 500; font-size: 14px;">Năm tốt nghiệp</span>
+        </div>
+        <div class="item-sub">Chuyên ngành Công nghệ thông tin / Hệ thống thông tin</div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
