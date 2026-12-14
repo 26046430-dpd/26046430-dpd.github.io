@@ -3,180 +3,330 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Họ và Tên — System & Infrastructure Engineer</title>
+  <title id="page-title">Tên Của Bạn — System &amp; Infrastructure</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
-      --border: #e2e8f0;
+      --bg: #0b1120;
+      --card: #111827;
+      --card-hover: #172033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: #1e293b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #132238 0%, var(--bg) 55%);
       color: var(--text);
-      line-height: 1.6;
-      padding: 32px 16px;
+      min-height: 100vh;
+      padding: 36px 16px;
+      line-height: 1.55;
     }
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      background: var(--card);
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 18px;
+    }
+    .lang-switch {
+      display: inline-flex;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 40px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--card);
     }
-    header {
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .profile {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .avatar {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #06101d;
+      font-weight: 800;
+      font-size: 24px;
+      display: grid;
+      place-items: center;
+    }
+    h1 { font-size: 26px; letter-spacing: -0.02em; }
+    .tagline { color: var(--accent); font-weight: 600; font-size: 14.5px; margin-top: 4px; }
+    .bio {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 520px;
+      margin: 10px auto 0;
+    }
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 22px 0 10px;
+      font-weight: 700;
+    }
+    .links { display: grid; gap: 10px; }
+    .link-card {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 24px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
-    .role { font-size: 16px; color: var(--accent); font-weight: 600; margin-top: 4px; }
-    .contact {
+    .link-card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .link-title { font-weight: 600; font-size: 15px; }
+    .link-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .link-url {
+      color: var(--accent);
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+    }
+    .quick-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px 20px;
+      gap: 10px;
       margin-top: 12px;
-      font-size: 14px;
-      color: var(--muted);
+      flex-wrap: wrap;
     }
-    .contact a { color: var(--muted); text-decoration: none; }
-    .contact a:hover { color: var(--accent); text-decoration: underline; }
-    .btn-print {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 14px;
+    .btn-ghost {
+      flex: 1;
+      min-width: 180px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
     }
-    .btn-print:hover { opacity: 0.92; }
-    section { margin-bottom: 28px; }
-    h2 {
-      font-size: 15px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-      margin-bottom: 14px;
+    .btn-ghost:hover { border-color: var(--accent); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 32px;
     }
-    .item { margin-bottom: 18px; }
-    .item-header {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 600;
-      font-size: 16px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .item-sub { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
-    ul { padding-left: 20px; color: #334155; font-size: 15px; }
-    li { margin-bottom: 6px; }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-    }
-    .skill-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 14px;
-    }
-    .skill-box strong { display: block; margin-bottom: 4px; color: var(--text); }
-    @media print {
-      body { background: #fff; padding: 0; }
-      .container { border: none; box-shadow: none; padding: 0; }
-      .btn-print { display: none; }
+    @media (max-width: 520px) {
+      .link-card { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>HỌ VÀ TÊN CỦA BẠN</h1>
-        <div class="role">System & Infrastructure Engineer</div>
-        <div class="contact">
-          <span>📍 Hà Nội, Việt Nam</span>
-          <span>✉️ <a href="mailto:email@example.com">email@example.com</a></span>
-          <span>🔗 <a href="https://github.com/username" target="_blank">github.com/username</a></span>
-          <span>💼 <a href="https://linkedin.com/in/username" target="_blank">linkedin.com/in/username</a></span>
-        </div>
+  <div class="wrap">
+    <div class="top-bar">
+      <div class="lang-switch">
+        <button type="button" id="btn-vi" class="lang-btn active" onclick="setLang('vi')">VI</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="setLang('en')">EN</button>
       </div>
-      <button class="btn-print" onclick="window.print()">In / Lưu PDF</button>
-    </header>
+    </div>
 
-    <section>
-      <h2>Tóm tắt chuyên môn</h2>
-      <p style="font-size: 15px; color: #334155;">
-        Kỹ sư hệ thống với hơn 4 năm kinh nghiệm vận hành, tối ưu và xử lý sự cố hạ tầng CNTT doanh nghiệp
-        (Server vật lý, Ảo hóa VMware, SAN Storage, Linux/Windows Server và Tự động hóa hạ tầng).
+    <div class="profile">
+      <div class="avatar" id="avatar">SE</div>
+      <h1 id="name">Tên Của Bạn</h1>
+      <div class="tagline" id="tagline">System &amp; Infrastructure Engineer</div>
+      <p class="bio" id="bio">
+        Vận hành hệ thống, ảo hóa, lưu trữ và tự động hóa hạ tầng. Trang hub kết nối hồ sơ, ghi chép kỹ thuật và các công cụ tiện ích.
       </p>
-    </section>
-
-    <section>
-      <h2>Kỹ năng kỹ thuật</h2>
-      <div class="skills-grid">
-        <div class="skill-box">
-          <strong>Virtualization & Storage</strong>
-          VMware ESXi / vCenter, Horizon VDI, IBM FlashSystem / Storwize SAN, DRAID, Oracle ASM
-        </div>
-        <div class="skill-box">
-          <strong>OS & Core Services</strong>
-          Linux (RHEL/Ubuntu), Windows Server, Active Directory, DNS, DHCP, GPO, HAProxy
-        </div>
-        <div class="skill-box">
-          <strong>Cloud, Container & IaC</strong>
-          Docker, Kubernetes, Terraform (OCI), Zabbix, ELK Stack, Wazuh
-        </div>
-        <div class="skill-box">
-          <strong>Ngôn ngữ & Chứng chỉ</strong>
-          Tiếng Anh kỹ thuật, Tiếng Trung giao tiếp cơ bản
-        </div>
+      <div class="quick-row">
+        <button type="button" id="btn-copy-email" class="btn-ghost" onclick="copyEmail()">Copy Email</button>
+        <a id="btn-github" class="btn-ghost" style="text-align:center;text-decoration:none;" href="https://github.com/username" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
       </div>
-    </section>
+    </div>
 
-    <section>
-      <h2>Kinh nghiệm làm việc</h2>
-      <div class="item">
-        <div class="item-header">
-          <span>System Engineer — Tên Công Ty</span>
-          <span style="color: var(--muted); font-weight: 500; font-size: 14px;">2022 – Hiện tại</span>
-        </div>
-        <div class="item-sub">Vận hành hạ tầng hệ thống lõi & lưu trữ doanh nghiệp</div>
-        <ul>
-          <li>Quản trị và giám sát hệ thống máy chủ vật lý, cụm ảo hóa VMware ESXi/vCenter và VDI.</li>
-          <li>Vận hành hệ thống lưu trữ SAN (IBM Storwize / FlashSystem), cấu hình LUN, Zoning và kiểm thử DR/Failover.</li>
-          <li>Triển khai giám sát tập trung (Zabbix, ELK), sao lưu dữ liệu định kỳ và viết script tự động hóa vận hành.</li>
-        </ul>
-      </div>
-    </section>
+    <div class="section-label" id="sec-subdomains">Subdomains &amp; Projects</div>
+    <div class="links" id="subdomain-list"></div>
 
-    <section>
-      <h2>Học vấn</h2>
-      <div class="item">
-        <div class="item-header">
-          <span>Tên Trường Đại Học</span>
-          <span style="color: var(--muted); font-weight: 500; font-size: 14px;">Năm tốt nghiệp</span>
-        </div>
-        <div class="item-sub">Chuyên ngành Công nghệ thông tin / Hệ thống thông tin</div>
-      </div>
-    </section>
+    <div class="section-label" id="sec-social">Liên kết khác</div>
+    <div class="links" id="social-list"></div>
+
+    <footer id="footer-text">© 2026 • Built with GitHub Pages</footer>
   </div>
+
+  <script>
+    const CONFIG = {
+      email: "email@example.com",
+      vi: {
+        pageTitle: "Tên Của Bạn — System & Infrastructure",
+        name: "Tên Của Bạn",
+        tagline: "System & Infrastructure Engineer",
+        bio: "Vận hành hệ thống, ảo hóa, lưu trữ và tự động hóa hạ tầng. Trang hub kết nối hồ sơ, ghi chép kỹ thuật và các công cụ tiện ích.",
+        copyEmail: "Copy Email",
+        copiedEmail: "Đã copy email!",
+        githubBtn: "GitHub Profile ↗",
+        secSubdomains: "Subdomains & Chuyên trang",
+        secSocial: "Liên kết khác",
+        footer: "© 2026 • Hosted on GitHub Pages",
+        subdomains: [
+          {
+            title: "CV Cá Nhân",
+            sub: "Kinh nghiệm, kỹ năng hạ tầng & xuất PDF",
+            url: "https://cv.example.me",
+            label: "cv.example.me"
+          },
+          {
+            title: "Blog Kỹ Thuật",
+            sub: "Ghi chép lưu trữ, ảo hóa, Linux & xử lý sự cố",
+            url: "https://blog.example.me",
+            label: "blog.example.me"
+          },
+          {
+            title: "Tiện Ích & Tính Toán",
+            sub: "Công cụ tính dung lượng, mạng & tiện ích chạy trên trình duyệt",
+            url: "https://tools.example.me",
+            label: "tools.example.me"
+          }
+        ],
+        socials: [
+          {
+            title: "GitHub",
+            sub: "Mã nguồn, script tự động hóa & cấu hình lab",
+            url: "https://github.com/username",
+            label: "github.com/username"
+          },
+          {
+            title: "LinkedIn",
+            sub: "Hồ sơ nghề nghiệp & kết nối",
+            url: "https://linkedin.com/in/username",
+            label: "linkedin.com/in/username"
+          }
+        ]
+      },
+      en: {
+        pageTitle: "Your Name — System & Infrastructure",
+        name: "Your Name",
+        tagline: "System & Infrastructure Engineer",
+        bio: "Systems operations, virtualization, storage, and infrastructure automation. Hub for my resume, technical notes, and browser utilities.",
+        copyEmail: "Copy Email",
+        copiedEmail: "Email copied!",
+        githubBtn: "GitHub Profile ↗",
+        secSubdomains: "Subdomains & Sites",
+        secSocial: "Social & Profiles",
+        footer: "© 2026 • Hosted on GitHub Pages",
+        subdomains: [
+          {
+            title: "Resume / CV",
+            sub: "Experience, infrastructure skills & PDF print view",
+            url: "https://cv.example.me",
+            label: "cv.example.me"
+          },
+          {
+            title: "Technical Blog",
+            sub: "Field notes on storage, virtualization, Linux & troubleshooting",
+            url: "https://blog.example.me",
+            label: "blog.example.me"
+          },
+          {
+            title: "Utilities & Calculators",
+            sub: "Client-side capacity, networking & quick helper tools",
+            url: "https://tools.example.me",
+            label: "tools.example.me"
+          }
+        ],
+        socials: [
+          {
+            title: "GitHub",
+            sub: "Repositories, automation scripts & lab notes",
+            url: "https://github.com/username",
+            label: "github.com/username"
+          },
+          {
+            title: "LinkedIn",
+            sub: "Career profile & networking",
+            url: "https://linkedin.com/in/username",
+            label: "linkedin.com/in/username"
+          }
+        ]
+      }
+    };
+
+    let currentLang = "vi";
+
+    function renderList(containerId, items) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = "";
+      items.forEach((item) => {
+        const a = document.createElement("a");
+        a.className = "link-card";
+        a.href = item.url;
+        if (item.url.startsWith("http") && !item.url.includes("example.me")) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        a.innerHTML = `
+          <div>
+            <div class="link-title">${item.title}</div>
+            <div class="link-sub">${item.sub}</div>
+          </div>
+          <div class="link-url">${item.label} →</div>
+        `;
+        el.appendChild(a);
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang === "en" ? "en" : "vi";
+      document.documentElement.lang = currentLang;
+      const t = CONFIG[currentLang];
+      document.getElementById("page-title").textContent = t.pageTitle;
+      document.getElementById("name").textContent = t.name;
+      document.getElementById("tagline").textContent = t.tagline;
+      document.getElementById("bio").textContent = t.bio;
+      document.getElementById("btn-copy-email").textContent = t.copyEmail;
+      document.getElementById("btn-github").textContent = t.githubBtn;
+      document.getElementById("sec-subdomains").textContent = t.secSubdomains;
+      document.getElementById("sec-social").textContent = t.secSocial;
+      document.getElementById("footer-text").textContent = t.footer;
+
+      document.getElementById("btn-vi").classList.toggle("active", currentLang === "vi");
+      document.getElementById("btn-en").classList.toggle("active", currentLang === "en");
+
+      renderList("subdomain-list", t.subdomains);
+      renderList("social-list", t.socials);
+
+      try { localStorage.setItem("hub_lang", currentLang); } catch (e) {}
+    }
+
+    function copyEmail() {
+      navigator.clipboard?.writeText(CONFIG.email);
+      const btn = document.getElementById("btn-copy-email");
+      const original = CONFIG[currentLang].copyEmail;
+      btn.textContent = CONFIG[currentLang].copiedEmail;
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    }
+
+    (function init() {
+      let saved = "vi";
+      try { saved = localStorage.getItem("hub_lang") || "vi"; } catch (e) {}
+      setLang(saved);
+    })();
+  </script>
 </body>
 </html>
